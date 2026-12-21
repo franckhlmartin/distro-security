@@ -2,6 +2,8 @@
 
 Standalone collector and Kaplan-Meier survival estimator measuring the days from public CVE disclosure until a fixed package reaches the Linux distribution repository users install from.
 
+This repo collects, stores, and publishes snapshot metrics. It does not serve a dashboard. The live charts and tables are on [peachymango.org/distro-security](https://www.peachymango.org/distro-security).
+
 Inspired by [patchlag](https://thewingthewong.github.io/patchlag/) as prior art; this implementation is written from scratch in Go with no vendored code from that project.
 
 ## Layout
