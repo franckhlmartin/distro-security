@@ -1,0 +1,18 @@
+[Unit]
+Description=distro-security vulnerability patch-lag collector
+After=network-online.target mariadb.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=distrosec
+Group=distrosec
+WorkingDirectory=/opt/distrosecurity
+EnvironmentFile=/opt/distrosecurity/.env
+ExecStart=/opt/distrosecurity/bin/distrosecurity run -mode=prod -cache=/var/lib/distrosecurity
+ExecStartPost=/opt/distrosecurity/bin/distrosecurity prune -mode=prod -cache=/var/lib/distrosecurity
+ProtectSystem=strict
+ReadWritePaths=/var/lib/distrosecurity
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectHome=true

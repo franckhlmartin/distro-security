@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily run of distro-security collector
+
+[Timer]
+OnCalendar=*-*-* 06:15:00 UTC
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,21 @@
+{
+  "source_url": "https://oss-security.openwall.org/wiki/mailing-lists/distros",
+  "verified_on": "2026-12-18",
+  "note": "linux-distros members receive advance notice (typically 7-14 days) so packages are ready at the Coordinated Release Date (Day 0), not before embargo lifts. security@kernel.org is a separate list for Linux kernel issues.",
+  "distros": {
+    "debian": {"in_linux_distros": true, "lists": ["linux-distros"]},
+    "ubuntu": {"in_linux_distros": true, "lists": ["linux-distros"]},
+    "rhel": {"in_linux_distros": true, "lists": ["linux-distros"]},
+    "centos-stream": {"in_linux_distros": true, "lists": ["linux-distros (via Red Hat)"]},
+    "suse": {"in_linux_distros": true, "lists": ["linux-distros"]},
+    "arch": {"in_linux_distros": true, "lists": ["linux-distros"]},
+    "oracle": {"in_linux_distros": true, "lists": ["linux-distros"]},
+    "amazon": {"in_linux_distros": true, "lists": ["linux-distros"]},
+    "azure": {"in_linux_distros": true, "lists": ["linux-distros"]},
+    "fedora": {"in_linux_distros": true, "lists": ["linux-distros (via Red Hat)"]},
+    "alpine": {"in_linux_distros": false, "lists": []},
+    "wolfi": {"in_linux_distros": false, "lists": []},
+    "gentoo": {"in_linux_distros": true, "lists": ["linux-distros"]},
+    "cos": {"in_linux_distros": true, "lists": ["linux-distros"]}
+  }
+}

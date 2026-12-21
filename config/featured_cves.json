@@ -1,0 +1,67 @@
+{
+  "featured": [
+    {
+      "cve_id": "CVE-2026-98432",
+      "name": "Linux kernel IPv4 TCP use-after-free",
+      "website": "https://git.kernel.org/pub/scm/linux/security/vulns.git/plain/cve/published/2026/CVE-2026-98432.mbox",
+      "summary": "IPv4 TCP use-after-free in Linux kernel incoming connection handling of IP options; remote root exploit demonstrated against MPTCP listeners.",
+      "upstream_fixed_on": "2026-10-05",
+      "tags": ["kernel", "tcp", "rce"],
+      "added_on": "2026-12-18"
+    },
+    {
+      "cve_id": "CVE-2026-109618",
+      "name": "PHP2Shell",
+      "website": "https://www.cve.org/CVERecord?id=CVE-2026-109618",
+      "summary": "Remote code execution in PHP via memory corruption during out-of-memory handling; fixed upstream in PHP 8.5.12, 8.4.27, 8.3.36, and 8.2.35.",
+      "upstream_fixed_on": "2026-10-21",
+      "tags": ["php", "rce"],
+      "added_on": "2026-12-18"
+    },
+    {
+      "cve_id": "CVE-2026-109619",
+      "name": "PHP stale global state RCE",
+      "website": "https://www.cve.org/CVERecord?id=CVE-2026-109619",
+      "summary": "Remote code execution in PHP via stale global state reused across requests; fixed upstream in PHP 8.5.12, 8.4.27, 8.3.36, and 8.2.35.",
+      "upstream_fixed_on": "2026-10-21",
+      "tags": ["php", "rce"],
+      "added_on": "2026-12-18"
+    },
+    {
+      "cve_id": "CVE-2026-123158",
+      "name": "SSHole (OpenSSH musl/Alpine)",
+      "website": "https://www.cve.org/CVERecord?id=CVE-2026-123158",
+      "summary": "Authentication bypass on passwordless accounts in OpenSSH sshd built without PAM on musl-based Linux systems such as Alpine; fixed in OpenSSH 10.6p2.",
+      "upstream_fixed_on": "2026-11-05",
+      "tags": ["openssh", "musl", "alpine", "auth-bypass"],
+      "added_on": "2026-12-18"
+    },
+    {
+      "cve_id": "CVE-2026-145930",
+      "name": "Dirty Wrap (Linux kernel kTLS)",
+      "website": "https://github.com/advisories/GHSA-G947-PH78-5Q5X",
+      "summary": "Local privilege escalation to root in Linux kernel kTLS allowing an unprivileged user to modify page-cache contents of read-only files via buffer cursor wraparound.",
+      "upstream_fixed_on": "2026-12-16",
+      "tags": ["kernel", "ktls", "lpe"],
+      "added_on": "2026-12-18"
+    },
+    {
+      "cve_id": "CVE-2026-139281",
+      "name": "Linux kernel Netfilter IPv6 bypass",
+      "website": "https://lists.openwall.net/linux-cve-announce/2026/11/30/739",
+      "summary": "IPv6 nf_conntrack nexthdr u8 offset overflow during fragment reassembly allowing firewall rule bypass.",
+      "upstream_fixed_on": "2026-11-30",
+      "tags": ["kernel", "netfilter", "ipv6"],
+      "added_on": "2026-12-18"
+    },
+    {
+      "cve_id": "CVE-2026-123007",
+      "name": "nginx HTTP/2 RCE",
+      "website": "https://www.rapid7.com/blog/post/ve-cve-2026-123007-critical-nginx-http-2-integer-underflow-leads-to-rce-fixed/",
+      "summary": "HTTP/2 flow-control integer underflow permitting remote code execution across nginx releases since 2015 (1.9.5); fixed in 1.30.7 and 1.31.9.",
+      "upstream_fixed_on": "2026-11-18",
+      "tags": ["nginx", "http2", "rce"],
+      "added_on": "2026-12-18"
+    }
+  ]
+}

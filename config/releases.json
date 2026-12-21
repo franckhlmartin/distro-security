@@ -1,0 +1,923 @@
+{
+  "distros": {
+    "debian": {
+      "label": "Debian",
+      "top_severities": [],
+      "date_source": "repo",
+      "license": "DFSG / Debian tracker",
+      "nc_nd": false
+    },
+    "ubuntu": {
+      "label": "Ubuntu",
+      "top_severities": [
+        "critical"
+      ],
+      "date_source": "repo",
+      "license": "GPL-2.0 / UCT",
+      "nc_nd": false
+    },
+    "rhel": {
+      "label": "RHEL",
+      "top_severities": [
+        "critical"
+      ],
+      "date_source": "advisory",
+      "license": "CC-BY-4.0",
+      "nc_nd": false
+    },
+    "centos-stream": {
+      "label": "CentOS Stream",
+      "top_severities": [
+        "critical"
+      ],
+      "date_source": "mirror",
+      "license": "CC-BY-4.0 (RHEL proxy)",
+      "nc_nd": false
+    },
+    "almalinux": {
+      "label": "AlmaLinux",
+      "top_severities": [
+        "critical"
+      ],
+      "date_source": "alsa",
+      "license": "AlmaLinux OVAL and repo changelog / RHEL proxy",
+      "nc_nd": false
+    },
+    "rocky": {
+      "label": "Rocky Linux",
+      "top_severities": [
+        "critical"
+      ],
+      "date_source": "rlsa",
+      "license": "CC-BY-4.0 (RHEL proxy)",
+      "nc_nd": false
+    },
+    "suse": {
+      "label": "SUSE / openSUSE",
+      "top_severities": [
+        "critical"
+      ],
+      "date_source": "csaf",
+      "license": "CC-BY-4.0",
+      "nc_nd": false
+    },
+    "arch": {
+      "label": "Arch Linux",
+      "top_severities": [
+        "critical"
+      ],
+      "date_source": "asa",
+      "license": "Public Arch Security Tracker",
+      "nc_nd": false
+    },
+    "oracle": {
+      "label": "Oracle Linux",
+      "top_severities": [
+        "critical"
+      ],
+      "date_source": "elsa",
+      "license": "Oracle ELSA / RHEL proxy",
+      "nc_nd": false
+    },
+    "amazon": {
+      "label": "Amazon Linux",
+      "top_severities": [
+        "critical"
+      ],
+      "date_source": "advisory",
+      "license": "AWS ALAS",
+      "nc_nd": false
+    },
+    "azure": {
+      "label": "Azure Linux",
+      "top_severities": [
+        "critical"
+      ],
+      "date_source": "csaf",
+      "license": "MIT / MSRC CSAF VEX",
+      "nc_nd": false
+    },
+    "alpine": {
+      "label": "Alpine Linux",
+      "top_severities": [],
+      "date_source": "repo",
+      "license": "CC-BY-SA-4.0",
+      "nc_nd": false
+    },
+    "gentoo": {
+      "label": "Gentoo",
+      "top_severities": [],
+      "date_source": "glsa",
+      "license": "CC-BY-SA-4.0",
+      "nc_nd": false
+    },
+    "cos": {
+      "label": "Container-Optimized OS",
+      "top_severities": [],
+      "date_source": "advisory",
+      "license": "CC-BY-4.0",
+      "nc_nd": false
+    },
+    "fedora": {
+      "label": "Fedora",
+      "top_severities": [
+        "critical"
+      ],
+      "date_source": "repo",
+      "license": "Fedora Bodhi / CC-BY-SA",
+      "nc_nd": false
+    },
+    "wolfi": {
+      "label": "Wolfi",
+      "top_severities": [
+        "critical"
+      ],
+      "date_source": "advisory",
+      "license": "CC-BY-NC-ND-4.0",
+      "nc_nd": true
+    }
+  },
+  "releases": [
+    {
+      "distro": "debian",
+      "release": "13",
+      "codename": "trixie",
+      "label": "Debian 13 (trixie)",
+      "support_start": "2025-08-09",
+      "support_end": "2028-08-09",
+      "track": true,
+      "dev_track": true,
+      "leaderboard": true,
+      "date_source": "repo",
+      "badges": [
+        "repo"
+      ],
+      "kernel_package": "linux"
+    },
+    {
+      "distro": "debian",
+      "release": "12",
+      "codename": "bookworm",
+      "label": "Debian 12 (bookworm, LTS)",
+      "support_start": "2023-06-10",
+      "support_end": "2028-06-30",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "repo",
+      "badges": [
+        "repo",
+        "LTS"
+      ],
+      "kernel_package": "linux"
+    },
+    {
+      "distro": "ubuntu",
+      "release": "26.04",
+      "codename": "resolute",
+      "label": "Ubuntu 26.04 LTS",
+      "support_start": "2026-04-23",
+      "support_end": "2031-04-23",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "repo",
+      "badges": [
+        "repo"
+      ],
+      "kernel_package": "linux"
+    },
+    {
+      "distro": "ubuntu",
+      "release": "24.04",
+      "codename": "noble",
+      "label": "Ubuntu 24.04 LTS",
+      "support_start": "2024-04-25",
+      "support_end": "2029-05-31",
+      "track": true,
+      "dev_track": true,
+      "leaderboard": true,
+      "date_source": "repo",
+      "badges": [
+        "repo"
+      ],
+      "kernel_package": "linux"
+    },
+    {
+      "distro": "ubuntu",
+      "release": "22.04",
+      "codename": "jammy",
+      "label": "Ubuntu 22.04 LTS",
+      "support_start": "2022-04-21",
+      "support_end": "2027-06-01",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "repo",
+      "badges": [
+        "repo"
+      ],
+      "kernel_package": "linux"
+    },
+    {
+      "distro": "rhel",
+      "release": "10",
+      "codename": "rhel10",
+      "label": "RHEL 10",
+      "support_start": "2025-05-20",
+      "support_end": "2035-05-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "advisory",
+      "badges": [
+        "advisory"
+      ],
+      "kernel_package": "kernel",
+      "cpes": [
+        "cpe:/o:redhat:enterprise_linux:10"
+      ]
+    },
+    {
+      "distro": "rhel",
+      "release": "9",
+      "codename": "rhel9",
+      "label": "RHEL 9",
+      "support_start": "2022-05-18",
+      "support_end": "2032-05-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "advisory",
+      "badges": [
+        "advisory"
+      ],
+      "kernel_package": "kernel",
+      "cpes": [
+        "cpe:/o:redhat:enterprise_linux:9"
+      ]
+    },
+    {
+      "distro": "rhel",
+      "release": "8",
+      "codename": "rhel8",
+      "label": "RHEL 8",
+      "support_start": "2019-05-07",
+      "support_end": "2029-05-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "advisory",
+      "badges": [
+        "advisory"
+      ],
+      "kernel_package": "kernel",
+      "cpes": [
+        "cpe:/o:redhat:enterprise_linux:8"
+      ]
+    },
+    {
+      "distro": "centos-stream",
+      "release": "10",
+      "codename": "10-stream",
+      "label": "CentOS Stream 10",
+      "support_start": "2024-12-12",
+      "support_end": "2030-05-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "mirror",
+      "proxy_of": "rhel:10",
+      "badges": [
+        "RHEL proxy",
+        "mirror"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "centos-stream",
+      "release": "9",
+      "codename": "9-stream",
+      "label": "CentOS Stream 9",
+      "support_start": "2021-12-03",
+      "support_end": "2027-05-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "mirror",
+      "proxy_of": "rhel:9",
+      "badges": [
+        "RHEL proxy",
+        "mirror"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "almalinux",
+      "release": "10",
+      "codename": "almalinux10",
+      "label": "AlmaLinux 10",
+      "support_start": "2025-05-27",
+      "support_end": "2035-05-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "alsa",
+      "proxy_of": "rhel:10",
+      "badges": [
+        "RHEL proxy",
+        "alsa"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "almalinux",
+      "release": "9",
+      "codename": "almalinux9",
+      "label": "AlmaLinux 9",
+      "support_start": "2022-05-26",
+      "support_end": "2032-05-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "alsa",
+      "proxy_of": "rhel:9",
+      "badges": [
+        "RHEL proxy",
+        "alsa"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "almalinux",
+      "release": "8",
+      "codename": "almalinux8",
+      "label": "AlmaLinux 8",
+      "support_start": "2021-03-30",
+      "support_end": "2029-05-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "alsa",
+      "proxy_of": "rhel:8",
+      "badges": [
+        "RHEL proxy",
+        "alsa"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "rocky",
+      "release": "10",
+      "codename": "rocky10",
+      "label": "Rocky Linux 10",
+      "support_start": "2025-06-11",
+      "support_end": "2035-05-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "rlsa",
+      "proxy_of": "rhel:10",
+      "badges": [
+        "RHEL proxy",
+        "rlsa"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "rocky",
+      "release": "9",
+      "codename": "rocky9",
+      "label": "Rocky Linux 9",
+      "support_start": "2022-07-14",
+      "support_end": "2032-05-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "rlsa",
+      "proxy_of": "rhel:9",
+      "badges": [
+        "RHEL proxy",
+        "rlsa"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "rocky",
+      "release": "8",
+      "codename": "rocky8",
+      "label": "Rocky Linux 8",
+      "support_start": "2021-05-01",
+      "support_end": "2029-05-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "rlsa",
+      "proxy_of": "rhel:8",
+      "badges": [
+        "RHEL proxy",
+        "rlsa"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "suse",
+      "release": "sle-16.1",
+      "codename": "sle16.1",
+      "label": "SLE 16.1",
+      "support_start": "2026-11-10",
+      "support_end": "2028-11-30",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "csaf",
+      "badges": [
+        "csaf"
+      ],
+      "kernel_package": "kernel-default",
+      "vex_product": "SUSE Linux Enterprise Server 16.1",
+      "cpes": [
+        "cpe:/o:suse:sles:16:16.1",
+        "cpe:/o:suse:sles:16.1"
+      ]
+    },
+    {
+      "distro": "suse",
+      "release": "sle-16.0",
+      "codename": "sle16.0",
+      "label": "SLE 16.0",
+      "support_start": "2025-11-04",
+      "support_end": "2027-11-30",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "csaf",
+      "badges": [
+        "csaf"
+      ],
+      "kernel_package": "kernel-default",
+      "vex_product": "SUSE Linux Enterprise Server 16.0",
+      "cpes": [
+        "cpe:/o:suse:sles:16:16.0",
+        "cpe:/o:suse:sles:16.0"
+      ]
+    },
+    {
+      "distro": "suse",
+      "release": "sle-15-sp7",
+      "codename": "sle15sp7",
+      "label": "SLE 15 SP7",
+      "support_start": "2025-06-24",
+      "support_end": "2031-07-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "csaf",
+      "badges": [
+        "csaf"
+      ],
+      "kernel_package": "kernel-default",
+      "vex_product": "SUSE Linux Enterprise Server 15 SP7",
+      "cpes": [
+        "cpe:/o:suse:sles:15:sp7"
+      ]
+    },
+    {
+      "distro": "suse",
+      "release": "sle-15-sp6",
+      "codename": "sle15sp6",
+      "label": "SLE 15 SP6",
+      "support_start": "2024-06-25",
+      "support_end": "2028-07-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "csaf",
+      "badges": [
+        "csaf"
+      ],
+      "kernel_package": "kernel-default",
+      "vex_product": "SUSE Linux Enterprise Server 15 SP6",
+      "cpes": [
+        "cpe:/o:suse:sles:15:sp6"
+      ]
+    },
+    {
+      "distro": "suse",
+      "release": "leap-16.1",
+      "codename": "leap16.1",
+      "label": "openSUSE Leap 16.1",
+      "support_start": "2026-11-03",
+      "support_end": "2028-11-30",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "csaf",
+      "badges": [
+        "csaf"
+      ],
+      "kernel_package": "kernel-default",
+      "vex_product": "openSUSE Leap 16.1",
+      "cpes": [
+        "cpe:/o:opensuse:leap:16.1"
+      ]
+    },
+    {
+      "distro": "suse",
+      "release": "leap-16.0",
+      "codename": "leap16.0",
+      "label": "openSUSE Leap 16.0",
+      "support_start": "2025-10-01",
+      "support_end": "2027-10-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "csaf",
+      "badges": [
+        "csaf"
+      ],
+      "kernel_package": "kernel-default",
+      "vex_product": "openSUSE Leap 16.0",
+      "cpes": [
+        "cpe:/o:opensuse:leap:16.0"
+      ]
+    },
+    {
+      "distro": "suse",
+      "release": "leap-15.6",
+      "codename": "leap15.6",
+      "label": "openSUSE Leap 15.6",
+      "support_start": "2024-06-12",
+      "support_end": "2026-12-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "csaf",
+      "badges": [
+        "csaf"
+      ],
+      "kernel_package": "kernel-default",
+      "vex_product": "openSUSE Leap 15.6",
+      "cpes": [
+        "cpe:/o:opensuse:leap:15.6"
+      ]
+    },
+    {
+      "distro": "suse",
+      "release": "tumbleweed",
+      "codename": "tumbleweed",
+      "label": "openSUSE Tumbleweed",
+      "support_start": "2020-01-01",
+      "support_end": "2099-12-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "csaf",
+      "badges": [
+        "csaf",
+        "rolling"
+      ],
+      "kernel_package": "kernel-default",
+      "vex_product": "openSUSE Tumbleweed",
+      "cpes": [
+        "cpe:/o:opensuse:tumbleweed"
+      ]
+    },
+    {
+      "distro": "arch",
+      "release": "rolling",
+      "codename": "rolling",
+      "label": "Arch Linux",
+      "support_start": "2020-01-01",
+      "support_end": "2099-12-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "asa",
+      "badges": [
+        "asa",
+        "repo",
+        "rolling"
+      ],
+      "kernel_package": "linux"
+    },
+    {
+      "distro": "oracle",
+      "release": "10",
+      "codename": "ol10",
+      "label": "Oracle Linux 10",
+      "support_start": "2025-06-26",
+      "support_end": "2035-06-30",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "elsa",
+      "proxy_of": "rhel:10",
+      "badges": [
+        "RHEL proxy",
+        "elsa"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "oracle",
+      "release": "9",
+      "codename": "ol9",
+      "label": "Oracle Linux 9",
+      "support_start": "2022-06-30",
+      "support_end": "2032-06-30",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "elsa",
+      "proxy_of": "rhel:9",
+      "badges": [
+        "RHEL proxy",
+        "elsa"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "oracle",
+      "release": "8",
+      "codename": "ol8",
+      "label": "Oracle Linux 8",
+      "support_start": "2019-07-18",
+      "support_end": "2029-07-18",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "elsa",
+      "proxy_of": "rhel:8",
+      "badges": [
+        "RHEL proxy",
+        "elsa"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "amazon",
+      "release": "2023",
+      "codename": "al2023",
+      "label": "Amazon Linux 2023",
+      "support_start": "2023-03-15",
+      "support_end": "2029-06-30",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "advisory",
+      "badges": [
+        "advisory",
+        "unverified"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "azure",
+      "release": "4.0",
+      "codename": "azl4",
+      "label": "Azure Linux 4.0",
+      "support_start": "2026-11-17",
+      "support_end": "2029-11-30",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "csaf",
+      "badges": [
+        "csaf",
+        "unverified"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "azure",
+      "release": "3.0",
+      "codename": "azl3",
+      "label": "Azure Linux 3.0",
+      "support_start": "2024-07-31",
+      "support_end": "2027-07-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "advisory",
+      "badges": [
+        "advisory",
+        "unverified"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "alpine",
+      "release": "3.25",
+      "codename": "v3.25",
+      "label": "Alpine 3.25",
+      "support_start": "2026-12-03",
+      "support_end": "2028-11-01",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "repo",
+      "badges": [
+        "prospective"
+      ],
+      "kernel_package": "linux-lts"
+    },
+    {
+      "distro": "alpine",
+      "release": "3.24",
+      "codename": "v3.24",
+      "label": "Alpine 3.24",
+      "support_start": "2026-06-09",
+      "support_end": "2028-06-01",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "repo",
+      "badges": [
+        "prospective"
+      ],
+      "kernel_package": "linux-lts"
+    },
+    {
+      "distro": "alpine",
+      "release": "3.23",
+      "codename": "v3.23",
+      "label": "Alpine 3.23",
+      "support_start": "2025-12-03",
+      "support_end": "2027-11-01",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "repo",
+      "badges": [
+        "prospective"
+      ],
+      "kernel_package": "linux-lts"
+    },
+    {
+      "distro": "alpine",
+      "release": "3.22",
+      "codename": "v3.22",
+      "label": "Alpine 3.22",
+      "support_start": "2025-05-30",
+      "support_end": "2027-05-01",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "repo",
+      "badges": [
+        "prospective"
+      ],
+      "kernel_package": "linux-lts"
+    },
+    {
+      "distro": "fedora",
+      "release": "45",
+      "codename": "f45",
+      "label": "Fedora 45",
+      "support_start": "2026-11-03",
+      "support_end": "2027-12-08",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "repo",
+      "badges": [
+        "unverified"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "fedora",
+      "release": "44",
+      "codename": "f44",
+      "label": "Fedora 44",
+      "support_start": "2026-04-21",
+      "support_end": "2027-05-19",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": true,
+      "date_source": "repo",
+      "badges": [
+        "unverified"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "fedora",
+      "release": "43",
+      "codename": "f43",
+      "label": "Fedora 43",
+      "support_start": "2025-10-28",
+      "support_end": "2026-12-02",
+      "track": false,
+      "dev_track": false,
+      "leaderboard": false,
+      "date_source": "repo",
+      "badges": [
+        "unverified"
+      ],
+      "kernel_package": "kernel"
+    },
+    {
+      "distro": "gentoo",
+      "release": "rolling",
+      "codename": "rolling",
+      "label": "Gentoo",
+      "support_start": "2020-01-01",
+      "support_end": "2099-12-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": false,
+      "date_source": "glsa",
+      "badges": [
+        "glsa",
+        "rolling"
+      ],
+      "kernel_package": "sys-kernel/gentoo-sources"
+    },
+    {
+      "distro": "cos",
+      "release": "121",
+      "codename": "cos-121",
+      "label": "COS 121 LTS",
+      "support_start": "2025-04-14",
+      "support_end": "2027-03-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": false,
+      "date_source": "advisory",
+      "badges": [
+        "advisory",
+        "LTS"
+      ],
+      "kernel_package": "sys-kernel/cos-kernel"
+    },
+    {
+      "distro": "cos",
+      "release": "125",
+      "codename": "cos-125",
+      "label": "COS 125 LTS",
+      "support_start": "2025-10-09",
+      "support_end": "2028-02-29",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": false,
+      "date_source": "advisory",
+      "badges": [
+        "advisory",
+        "LTS"
+      ],
+      "kernel_package": "sys-kernel/cos-kernel"
+    },
+    {
+      "distro": "cos",
+      "release": "129",
+      "codename": "cos-129",
+      "label": "COS 129 LTS",
+      "support_start": "2026-05-21",
+      "support_end": "2028-07-31",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": false,
+      "date_source": "advisory",
+      "badges": [
+        "advisory",
+        "LTS"
+      ],
+      "kernel_package": "sys-kernel/cos-kernel"
+    },
+    {
+      "distro": "cos",
+      "release": "133",
+      "codename": "cos-133",
+      "label": "COS 133 LTS",
+      "support_start": "2026-09-28",
+      "support_end": "2028-11-30",
+      "track": true,
+      "dev_track": false,
+      "leaderboard": false,
+      "date_source": "advisory",
+      "badges": [
+        "advisory",
+        "LTS"
+      ],
+      "kernel_package": "sys-kernel/cos-kernel"
+    },
+    {
+      "distro": "wolfi",
+      "release": "rolling",
+      "codename": "rolling",
+      "label": "Wolfi",
+      "support_start": "2022-10-01",
+      "support_end": "2099-12-31",
+      "track": false,
+      "dev_track": false,
+      "leaderboard": false,
+      "date_source": "advisory",
+      "badges": [
+        "excluded-license"
+      ],
+      "kernel_package": ""
+    }
+  ]
+}
