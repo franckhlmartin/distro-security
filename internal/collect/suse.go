@@ -123,19 +123,24 @@ func parseSUSEVEX(raw []byte, releases []config.Release, allow map[string]bool) 
 		day = doc.Document.Tracking.InitialReleaseDate[:10]
 	}
 	sev := strings.ToLower(strings.TrimSpace(doc.Document.AggregateSeverity.Text))
-	var out []join.DistroRecord
+	var hits []vexHit
 	for _, v := range doc.Vulnerabilities {
 		add := func(ids []string, status string) {
 			for _, pid := range ids {
-				rel, pkg := matchSUSEProduct(pid, releases)
-				if rel == "" || pkg == "" {
+				rel, rawPkg := matchSUSEProduct(pid, releases)
+				if rel == "" || rawPkg == "" {
 					continue
 				}
+				pkg := rawPkg
 				if allow != nil {
-					pkg = NormalizeSUSEPackage(pkg, allow)
+					pkg = NormalizeSUSEPackage(rawPkg, allow)
 					if pkg == "" {
 						continue
 					}
+				}
+				ver := suseProductVersion(rawPkg, pkg)
+				if ver == "" && pkg == "kernel-default" {
+					ver = suseProductVersion(rawPkg, "kernel-source")
 				}
 				rec := join.DistroRecord{
 					CVEID:         v.CVE,
@@ -149,8 +154,9 @@ func parseSUSEVEX(raw []byte, releases []config.Release, allow map[string]bool) 
 				if status == "fixed" {
 					rec.FixedOn = day
 					rec.AdvisoryOn = day
+					rec.FixedVersion = ver
 				}
-				out = append(out, rec)
+				hits = append(hits, vexHit{rec: rec, version: ver})
 			}
 		}
 		add(v.ProductStatus.Fixed, "fixed")
@@ -159,7 +165,7 @@ func parseSUSEVEX(raw []byte, releases []config.Release, allow map[string]bool) 
 		add(v.ProductStatus.UnderInvestigation, "open")
 		add(v.ProductStatus.KnownNotAffected, "not_affected")
 	}
-	return out, nil
+	return collapseVEXHits(hits), nil
 }
 
 // FetchSUSE fetches per-CVE CSAF VEX documents (paced 2 req/s).

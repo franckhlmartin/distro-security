@@ -224,6 +224,119 @@ func TestParsers(t *testing.T) {
 		t.Fatalf("SUSE VEX records incomplete: %+v", suseRecs)
 	}
 
+	azlFixWins := `{
+		"document": {"tracking": {"initial_release_date": "2026-11-20T00:00:00Z"}, "aggregate_severity": {"text": "Critical"}},
+		"product_tree": {"full_product_names": [
+			{"product_id": "fixed-kernel", "name": "azl4 kernel 0:6.18.64-1.1.azl4 as a component of Azure Linux 4.0"},
+			{"product_id": "range-kernel", "name": "<azl4 kernel 0:6.18.64-1.1.azl4 as a component of Azure Linux 4.0"},
+			{"product_id": "old-kernel", "name": "azl4 kernel 0:6.18.62-1.1.azl4 as a component of Azure Linux 4.0"},
+			{"product_id": "fixed-httpd", "name": "azl4 httpd 0:2.4.71-1.2.1.azl4 as a component of Azure Linux 4.0"},
+			{"product_id": "range-httpd", "name": "<azl4 httpd 0:2.4.71-1.2.1.azl4 as a component of Azure Linux 4.0"}
+		]},
+		"vulnerabilities": [{
+			"cve": "CVE-2026-99679",
+			"product_status": {
+				"fixed": ["fixed-kernel", "fixed-httpd"],
+				"known_affected": ["range-kernel", "range-httpd"],
+				"under_investigation": ["old-kernel"]
+			},
+			"remediations": [
+				{"category": "vendor_fix", "date": "2026-11-20T18:08:55Z", "product_ids": ["range-kernel"]}
+			]
+		}]
+	}`
+	azlFixRecs, err := collect.ParseAzureLinux4VEX([]byte(azlFixWins))
+	if err != nil {
+		t.Fatalf("ParseAzureLinux4VEX fix-wins: %v", err)
+	}
+	gotKernel, gotHttpd := "", ""
+	for _, rec := range azlFixRecs {
+		if rec.SourcePackage == "kernel" {
+			gotKernel = rec.Status
+		}
+		if rec.SourcePackage == "httpd" {
+			gotHttpd = rec.Status
+		}
+		if rec.SourcePackage != "kernel" && rec.SourcePackage != "httpd" {
+			t.Fatalf("unexpected Azure 4 collapsed package: %+v", rec)
+		}
+	}
+	if gotKernel != "fixed" || gotHttpd != "fixed" || len(azlFixRecs) != 2 {
+		t.Fatalf("Azure 4 VEX fix did not win over older/range products: %+v", azlFixRecs)
+	}
+
+	azlStillOpen := `{
+		"document": {"tracking": {"initial_release_date": "2026-12-03T00:00:00Z"}},
+		"product_tree": {"full_product_names": [
+			{"product_id": "cur-kernel", "name": "azl4 kernel 0:6.18.66-2.1.azl4 as a component of Azure Linux 4.0"},
+			{"product_id": "old-kernel", "name": "azl4 kernel 0:6.18.64-1.1.azl4 as a component of Azure Linux 4.0"}
+		]},
+		"vulnerabilities": [{
+			"cve": "CVE-2026-143156",
+			"product_status": {
+				"known_affected": ["cur-kernel"],
+				"under_investigation": ["old-kernel"]
+			}
+		}]
+	}`
+	azlOpenRecs, err := collect.ParseAzureLinux4VEX([]byte(azlStillOpen))
+	if err != nil || len(azlOpenRecs) != 1 || azlOpenRecs[0].SourcePackage != "kernel" || azlOpenRecs[0].Status != "open" {
+		t.Fatalf("Azure 4 current kernel should stay open: %+v err=%v", azlOpenRecs, err)
+	}
+
+	suseFixWins := `{
+		"document": {"tracking": {"initial_release_date": "2024-11-07T00:00:00Z"}, "aggregate_severity": {"text": "Important"}},
+		"vulnerabilities": [{
+			"cve": "CVE-2024-50162",
+			"product_status": {
+				"recommended": [
+					"SUSE Linux Enterprise Server 15 SP6:kernel-default-6.4.0-150600.23.50.1",
+					"SUSE Linux Enterprise Server 15 SP6:kernel-source-6.4.0-150600.23.50.1",
+					"SUSE Linux Enterprise Server 16.0:MozillaFirefox-153.5.1-160000.1.1"
+				],
+				"known_affected": [
+					"SUSE Linux Enterprise Server 15 SP6:kernel-default",
+					"SUSE Linux Enterprise Server 15 SP6:kernel-source",
+					"SUSE Linux Enterprise Server 16.0:MozillaFirefox",
+					"SUSE Linux Enterprise Server 15 SP6:kernel-default"
+				]
+			}
+		}]
+	}`
+	suseFixRecs, err := collect.ParseSUSEVEX([]byte(suseFixWins), cfg.Releases.Releases, map[string]bool{"kernel-default": true, "MozillaFirefox": true})
+	if err != nil {
+		t.Fatalf("ParseSUSEVEX fix-wins: %v", err)
+	}
+	var sleKernel, sleFirefox string
+	for _, rec := range suseFixRecs {
+		if rec.DistroRelease == "sle-15-sp6" && rec.SourcePackage == "kernel-default" {
+			sleKernel = rec.Status
+		}
+		if rec.DistroRelease == "sle-16.0" && rec.SourcePackage == "MozillaFirefox" {
+			sleFirefox = rec.Status
+		}
+	}
+	if sleKernel != "fixed" || sleFirefox != "fixed" {
+		t.Fatalf("SUSE recommended fix did not win over unversioned known_affected: %+v", suseFixRecs)
+	}
+
+	suseStillOpen := `{
+		"document": {"tracking": {"initial_release_date": "2025-09-01T00:00:00Z"}},
+		"vulnerabilities": [{
+			"cve": "CVE-2025-38728",
+			"product_status": {
+				"known_affected": [
+					"SUSE Linux Enterprise Server 15 SP6:kernel-default",
+					"SUSE Linux Enterprise Server 15 SP6:kernel-source"
+				]
+			}
+		}]
+	}`
+	suseOpenRecs, err := collect.ParseSUSEVEX([]byte(suseStillOpen), cfg.Releases.Releases, map[string]bool{"kernel-default": true})
+	if err != nil || len(suseOpenRecs) != 1 || suseOpenRecs[0].Status != "open" || suseOpenRecs[0].SourcePackage != "kernel-default" {
+		t.Fatalf("SUSE unfixed kernel should stay open: %+v err=%v", suseOpenRecs, err)
+	}
+
 	ids := collect.ParseGentooIndex(`<a href="/glsa/202611-07">curl</a><a href="glsa/202611-07">again</a><a href="/glsa/202512-01">old</a>`)
 	if len(ids) != 2 || ids[0] != "202611-07" || ids[1] != "202512-01" {
 		t.Fatalf("unexpected Gentoo index ids: %v", ids)
