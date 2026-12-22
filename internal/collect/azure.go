@@ -184,9 +184,9 @@ type msrcCSAFDoc struct {
 		} `json:"aggregate_severity"`
 	} `json:"document"`
 	ProductTree struct {
-		Branches          []msrcBranch       `json:"branches"`
-		FullProductNames  []msrcProductEntry `json:"full_product_names"`
-		Relationships     []msrcRelationship `json:"relationships"`
+		Branches         []msrcBranch       `json:"branches"`
+		FullProductNames []msrcProductEntry `json:"full_product_names"`
+		Relationships    []msrcRelationship `json:"relationships"`
 	} `json:"product_tree"`
 	Vulnerabilities []struct {
 		CVE           string `json:"cve"`
@@ -231,9 +231,14 @@ func collectMSRCProductNames(branches []msrcBranch, names map[string]string) {
 
 // extractAzure4Pkg extracts the source/package name from an MSRC CSAF product label
 // when it refers to Azure Linux 4.0 (e.g. "azl4 openssl 3.5.4-1.azl4",
+// "<azl4 kernel 0:6.18.64-1.1.azl4 as a component of Azure Linux 4.0",
 // "Azure Linux 4.0:openssl", or "openssl-3.5.4-1.azl4").
 func extractAzure4Pkg(name string) string {
-	low := strings.ToLower(strings.TrimSpace(name))
+	name = strings.TrimSpace(name)
+	name = strings.TrimPrefix(name, "<=")
+	name = strings.TrimPrefix(name, "<")
+	name = strings.TrimSpace(name)
+	low := strings.ToLower(name)
 	if !strings.Contains(low, "azl4") && !strings.Contains(low, "azure linux 4") {
 		return ""
 	}
@@ -286,7 +291,7 @@ func ParseAzureLinux4VEX(raw []byte) ([]join.DistroRecord, error) {
 	}
 	sev := strings.ToLower(strings.TrimSpace(doc.Document.AggregateSeverity.Text))
 
-	var out []join.DistroRecord
+	var hits []vexHit
 	for _, v := range doc.Vulnerabilities {
 		if !strings.HasPrefix(v.CVE, "CVE-") {
 			continue
@@ -313,6 +318,7 @@ func ParseAzureLinux4VEX(raw []byte) ([]join.DistroRecord, error) {
 				if pkg == "" {
 					continue
 				}
+				ver, rangeLT := azure4ProductVersion(label)
 				rec := join.DistroRecord{
 					CVEID:         v.CVE,
 					Distro:        "azure",
@@ -329,8 +335,9 @@ func ParseAzureLinux4VEX(raw []byte) ([]join.DistroRecord, error) {
 					}
 					rec.FixedOn = day
 					rec.AdvisoryOn = day
+					rec.FixedVersion = ver
 				}
-				out = append(out, rec)
+				hits = append(hits, vexHit{rec: rec, version: ver, rangeLT: rangeLT})
 			}
 		}
 		add(v.ProductStatus.Fixed, "fixed")
@@ -338,7 +345,7 @@ func ParseAzureLinux4VEX(raw []byte) ([]join.DistroRecord, error) {
 		add(v.ProductStatus.UnderInvestigation, "open")
 		add(v.ProductStatus.KnownNotAffected, "not_affected")
 	}
-	return out, nil
+	return collapseVEXHits(hits), nil
 }
 
 // FetchAzureLinux4VEX fetches per-CVE MSRC CSAF VEX JSON documents for Azure Linux 4.0.
