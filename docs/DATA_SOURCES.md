@@ -5,7 +5,7 @@ Source code in this repository is licensed under Apache-2.0. Upstream vulnerabil
 | Source | Endpoint / Repo | License | Date source |
 | --- | --- | --- | --- |
 | CISA KEV | `www.cisa.gov/.../known_exploited_vulnerabilities.json` | CC0 | Disclosure / KEV added |
-| CVEProject cvelistV5 | `github.com/CVEProject/cvelistV5` | CVE Terms of Use | `datePublished` |
+| CVEProject cvelistV5 | `github.com/CVEProject/cvelistV5` | CVE Terms of Use | `datePublished`; CNA title, English description, CVSS |
 | Debian Security Tracker | `security-tracker.debian.org/tracker/data/json` | DFSG / public | `repo` (via `snapshot.debian.org`) |
 | Ubuntu CVE Tracker + Launchpad | `git.launchpad.net/ubuntu-cve-tracker`, `api.launchpad.net` | GPL-2.0 | `repo` (Security / Updates) |
 | Red Hat Security Data API | `access.redhat.com/hydra/rest/securitydata` | CC-BY-4.0 | `advisory` |

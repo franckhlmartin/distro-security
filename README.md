@@ -50,7 +50,7 @@ Deploy helpers also read local-only values from `.env`:
 
 ## Schema contract
 
-This binary is the sole creator and updater of tables inside the `distrosecurity` database. Read-only consumers inspect the singleton `schema_meta` row (`schema_major`, `schema_minor`) and verify compatibility before querying.
+This binary is the sole creator and updater of tables inside the `distrosecurity` database. Read-only consumers inspect the singleton `schema_meta` row (`schema_major`, `schema_minor`) and verify compatibility before querying. The current contract is `1.2`: `cves.description` holds the CNA English description and `cves.title` holds the CNA title.
 
 Production deploy, systemd install, and the display JSON copy are in [docs/RUNBOOK.md](docs/RUNBOOK.md).
 

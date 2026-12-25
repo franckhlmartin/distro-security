@@ -15,7 +15,7 @@ func TestJoinCriticalUnionAndStatuses(t *testing.T) {
 	releases := cfg.ActiveReleases("prod")
 	score := 9.8
 	cves := map[string]join.CVEMeta{
-		"CVE-2026-0001": {CVEID: "CVE-2026-0001", DisclosedOn: "2026-06-01", DisclosureSource: "cvelistV5", CNACVSS: &score},
+		"CVE-2026-0001": {CVEID: "CVE-2026-0001", DisclosedOn: "2026-06-01", DisclosureSource: "cvelistV5", CNACVSS: &score, Title: "Heap overflow in OpenSSL", Description: "Heap overflow in OpenSSL."},
 		"CVE-2026-0002": {CVEID: "CVE-2026-0002", DisclosedOn: "2026-06-01", DisclosureSource: "cvelistV5", InKEV: true},
 	}
 	records := []join.DistroRecord{
@@ -24,9 +24,21 @@ func TestJoinCriticalUnionAndStatuses(t *testing.T) {
 		{CVEID: "CVE-2026-0002", Distro: "ubuntu", DistroRelease: "24.04", SourcePackage: "openssl", Status: "not_affected", DateSource: "repo"},
 	}
 
-	obs, _ := join.BuildObservations("2026-06-11T000000Z", "2026-06-11", cfg, releases, cves, records)
+	obs, cveRows := join.BuildObservations("2026-06-11T000000Z", "2026-06-11", cfg, releases, cves, records)
 	if len(obs) != 3 {
 		t.Fatalf("got %d obs, want 3", len(obs))
+	}
+	var gotDesc, gotTitle bool
+	for _, row := range cveRows {
+		if row.CVEID == "CVE-2026-0001" && row.Description != nil && *row.Description == "Heap overflow in OpenSSL." {
+			gotDesc = true
+		}
+		if row.CVEID == "CVE-2026-0001" && row.Title != nil && *row.Title == "Heap overflow in OpenSSL" {
+			gotTitle = true
+		}
+	}
+	if !gotDesc || !gotTitle {
+		t.Fatalf("CVE row missing CNA title or description: %+v", cveRows)
 	}
 	var gotFixed, gotWontfix, gotNA bool
 	for _, o := range obs {

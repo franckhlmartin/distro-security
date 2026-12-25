@@ -57,9 +57,9 @@ func TestSSRFGuardAndZipSlip(t *testing.T) {
 }
 
 func TestParsers(t *testing.T) {
-	cveJSON := `{"cveMetadata":{"cveId":"CVE-2026-1234","datePublished":"2026-05-10T12:00:00Z"},"containers":{"cna":{"metrics":[{"cvssV3_1":{"baseScore":8.1}},{"cvssV4_0":{"baseScore":9.3}}]}}}`
+	cveJSON := `{"cveMetadata":{"cveId":"CVE-2026-1234","datePublished":"2026-05-10T12:00:00Z"},"containers":{"cna":{"title":"Heap overflow in OpenSSL","descriptions":[{"lang":"es","value":"texto"},{"lang":"en","value":"Heap overflow in OpenSSL.\n\nRemote crash."}],"metrics":[{"cvssV3_1":{"baseScore":8.1}},{"cvssV4_0":{"baseScore":9.3}}]}}}`
 	rec, err := collect.ParseCVEJSON([]byte(cveJSON))
-	if err != nil || rec.CVEID != "CVE-2026-1234" || rec.DisclosedOn != "2026-05-10" || rec.CNACVSS == nil || *rec.CNACVSS != 9.3 {
+	if err != nil || rec.CVEID != "CVE-2026-1234" || rec.DisclosedOn != "2026-05-10" || rec.CNACVSS == nil || *rec.CNACVSS != 9.3 || rec.Title != "Heap overflow in OpenSSL" || rec.Description != "Heap overflow in OpenSSL.\n\nRemote crash." {
 		t.Fatalf("unexpected ParseCVEJSON result: %+v err=%v", rec, err)
 	}
 
