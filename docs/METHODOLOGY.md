@@ -2,7 +2,7 @@
 
 ## Unit of observation
 
-Each row represents one `(CVE, source package, distro-release)` triple in a point-in-time snapshot. A CVE affecting two tracked source packages counts twice in a release rollup. Package pages show one canonical package. CVE pages show each release and source package separately without averaging. The collector stores `containers.cna.title` and the English CNA description from `CVEProject/cvelistV5`. The site CVE page uses that CNA title when the record has one. Featured CVEs keep the curated name and summary. If a record has no CNA title, the page shows the CNA English description. ADP titles are unused.
+Each row represents one `(CVE, source package, distro-release)` triple in a point-in-time snapshot. A CVE affecting two tracked source packages counts twice in a release rollup. Package pages show one canonical package. CVE pages show each release and source package separately without averaging. The collector stores `containers.cna.title` and the English CNA description from `CVEProject/cvelistV5`. The site CVE page uses that CNA title when the record has one. Featured CVEs keep the curated name and summary. The page shows the CNA English description below the release table whenever the record has one. ADP titles are unused.
 
 ## Clocks
 
