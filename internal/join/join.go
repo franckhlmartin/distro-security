@@ -40,6 +40,8 @@ type CVEMeta struct {
 	WasEmbargoed      *bool
 	DistrosNotifiedOn string
 	EmbargoDays       *int
+	Description       string
+	Title             string
 }
 
 func parseDay(s string) (time.Time, bool) {
@@ -230,6 +232,8 @@ func BuildObservations(
 				WasEmbargoed:      meta.WasEmbargoed,
 				DistrosNotifiedOn: strPtr(meta.DistrosNotifiedOn),
 				EmbargoDays:       meta.EmbargoDays,
+				Description:       strPtr(meta.Description),
+				Title:             strPtr(meta.Title),
 			}
 		}
 

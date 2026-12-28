@@ -57,9 +57,9 @@ func TestSSRFGuardAndZipSlip(t *testing.T) {
 }
 
 func TestParsers(t *testing.T) {
-	cveJSON := `{"cveMetadata":{"cveId":"CVE-2026-1234","datePublished":"2026-05-10T12:00:00Z"},"containers":{"cna":{"metrics":[{"cvssV3_1":{"baseScore":8.1}},{"cvssV4_0":{"baseScore":9.3}}]}}}`
+	cveJSON := `{"cveMetadata":{"cveId":"CVE-2026-1234","datePublished":"2026-05-10T12:00:00Z"},"containers":{"cna":{"title":"Heap overflow in OpenSSL","descriptions":[{"lang":"es","value":"texto"},{"lang":"en","value":"Heap overflow in OpenSSL.\n\nRemote crash."}],"metrics":[{"cvssV3_1":{"baseScore":8.1}},{"cvssV4_0":{"baseScore":9.3}}]}}}`
 	rec, err := collect.ParseCVEJSON([]byte(cveJSON))
-	if err != nil || rec.CVEID != "CVE-2026-1234" || rec.DisclosedOn != "2026-05-10" || rec.CNACVSS == nil || *rec.CNACVSS != 9.3 {
+	if err != nil || rec.CVEID != "CVE-2026-1234" || rec.DisclosedOn != "2026-05-10" || rec.CNACVSS == nil || *rec.CNACVSS != 9.3 || rec.Title != "Heap overflow in OpenSSL" || rec.Description != "Heap overflow in OpenSSL.\n\nRemote crash." {
 		t.Fatalf("unexpected ParseCVEJSON result: %+v err=%v", rec, err)
 	}
 
@@ -337,6 +337,37 @@ func TestParsers(t *testing.T) {
 		t.Fatalf("SUSE unfixed kernel should stay open: %+v err=%v", suseOpenRecs, err)
 	}
 
+	suseLTSS := `{
+		"document": {"tracking": {"initial_release_date": "2025-09-04T00:00:00Z"}, "aggregate_severity": {"text": "Important"}},
+		"vulnerabilities": [{
+			"cve": "CVE-2025-38728",
+			"product_status": {
+				"recommended": [
+					"SUSE Linux Enterprise Server 15 SP6-LTSS:kernel-default-6.4.0-150600.23.84.1",
+					"SUSE Linux Enterprise Server 15 SP6-LTSS:kernel-source-6.4.0-150600.23.84.1"
+				],
+				"known_affected": [
+					"SUSE Linux Enterprise Server 15 SP6:kernel-default",
+					"SUSE Linux Enterprise Server 15 SP6:kernel-source"
+				]
+			}
+		}]
+	}`
+	suseLTSSRecs, err := collect.ParseSUSEVEX([]byte(suseLTSS), cfg.Releases.Releases, map[string]bool{"kernel-default": true})
+	if err != nil || len(suseLTSSRecs) != 1 || suseLTSSRecs[0].DistroRelease != "sle-15-sp6" || suseLTSSRecs[0].SourcePackage != "kernel-default" || suseLTSSRecs[0].Status != "fixed" {
+		t.Fatalf("SUSE SP6-LTSS recommended fix should close the SP6 kernel row: %+v err=%v", suseLTSSRecs, err)
+	}
+
+	if got := collect.SUSEAdvisoryCSAFPath("SUSE-SU-2025:01614-1"); got != "2025/suse-su-2025_01614-1.json" {
+		t.Fatalf("unexpected SUSE advisory CSAF path: %s", got)
+	}
+	if got := collect.SUSEAdvisoryCSAFPath("openSUSE-SU-2024:14500-1"); got != "2024/opensuse-su-2024_14500-1.json" {
+		t.Fatalf("unexpected openSUSE advisory CSAF path: %s", got)
+	}
+	if got := collect.SUSEAdvisoryCSAFPath("SUSE-IU-2026:9226-1"); got != "" {
+		t.Fatalf("interactive updates should not map to CSAF: %s", got)
+	}
+
 	ids := collect.ParseGentooIndex(`<a href="/glsa/202611-07">curl</a><a href="glsa/202611-07">again</a><a href="/glsa/202512-01">old</a>`)
 	if len(ids) != 2 || ids[0] != "202611-07" || ids[1] != "202512-01" {
 		t.Fatalf("unexpected Gentoo index ids: %v", ids)
@@ -429,5 +460,86 @@ func TestArchArchiveDateFallback(t *testing.T) {
 		if rec.Status != "open" || rec.FixedOn != "" || rec.SourcePackage != "libxml2" {
 			t.Fatalf("%s should stay open from tracker status: %+v", id, rec)
 		}
+	}
+}
+
+func TestSUSEAdvisoryFixDates(t *testing.T) {
+	cfg, err := config.Load("../config")
+	if err != nil {
+		t.Fatal(err)
+	}
+	vex := `{
+		"document": {
+			"tracking": {"initial_release_date": "2024-11-08T03:48:51Z"},
+			"aggregate_severity": {"text": "Important"},
+			"references": [
+				{"summary": "Advisory link for SUSE-SU-2025:01614-1", "url": "https://lists.suse.com/pipermail/sle-updates/2025-May/039292.html"},
+				{"summary": "Advisory link for SUSE-SU-2025:01707-1", "url": "https://lists.suse.com/pipermail/sle-updates/2025-May/039343.html"}
+			]
+		},
+		"vulnerabilities": [{
+			"cve": "CVE-2024-50162",
+			"product_status": {
+				"recommended": [
+					"SUSE Linux Enterprise Server 15 SP6:kernel-default-6.4.0-150600.23.50.1",
+					"SUSE Linux Enterprise Server 15 SP7:kernel-default-6.4.0-150700.53.31.1"
+				],
+				"known_affected": [
+					"SUSE Linux Enterprise Server 15 SP6:kernel-default",
+					"SUSE Linux Enterprise Server 15 SP7:kernel-default"
+				]
+			}
+		}]
+	}`
+	laterSP6 := `{
+		"document": {"tracking": {"id": "SUSE-SU-2025:01707-1", "initial_release_date": "2025-05-26T11:35:17Z"}},
+		"vulnerabilities": [{
+			"cve": "CVE-2024-50162",
+			"product_status": {"recommended": ["SUSE Linux Enterprise Server 15 SP6:kernel-default-0:6.4.0-150600.23.50.1.x86_64"]}
+		}]
+	}`
+	firstSP6 := `{
+		"document": {"tracking": {"id": "SUSE-SU-2025:01614-1", "initial_release_date": "2025-05-21T09:52:35Z"}},
+		"vulnerabilities": [{
+			"cve": "CVE-2024-50162",
+			"product_status": {"recommended": ["SUSE Linux Enterprise Server 15 SP6:kernel-default-0:6.4.0-150600.23.50.1.x86_64"]},
+			"remediations": [{"category": "vendor_fix", "product_ids": ["SUSE Linux Enterprise Server 15 SP6:kernel-default-0:6.4.0-150600.23.50.1.x86_64"]}]
+		}]
+	}`
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/csaf-vex/2024/cve-2024-50162.json":
+			_, _ = w.Write([]byte(vex))
+		case "/csaf/index.txt":
+			_, _ = w.Write([]byte("2025/suse-su-2025_01614-1.json\n2025/suse-su-2025_01707-1.json\n"))
+		case "/csaf/2025/suse-su-2025_01614-1.json":
+			_, _ = w.Write([]byte(firstSP6))
+		case "/csaf/2025/suse-su-2025_01707-1.json":
+			_, _ = w.Write([]byte(laterSP6))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+
+	c := collect.NewClient(t.TempDir())
+	c.AllowHost("127.0.0.1")
+	c.AllowHTTP = true
+	c.AllowPrivateIPs = true
+	recs, err := collect.FetchSUSEFrom(context.Background(), c, srv.URL+"/csaf-vex", srv.URL+"/csaf", cfg.Releases.Releases, []string{"CVE-2024-50162"}, map[string]bool{"kernel-default": true})
+	if err != nil {
+		t.Fatalf("FetchSUSEFrom: %v", err)
+	}
+	got := map[string]join.DistroRecord{}
+	for _, rec := range recs {
+		got[rec.DistroRelease] = rec
+	}
+	sp6 := got["sle-15-sp6"]
+	if sp6.Status != "fixed" || sp6.FixedOn != "2025-05-21" || sp6.AdvisoryOn != "2025-05-21" || sp6.DateSource != "csaf" {
+		t.Fatalf("SP6 kernel should take the earliest matching advisory day: %+v", sp6)
+	}
+	sp7 := got["sle-15-sp7"]
+	if sp7.Status != "fixed" || sp7.FixedOn != "2024-11-08" {
+		t.Fatalf("SP7 kernel should keep the VEX day when no advisory lists that product: %+v", sp7)
 	}
 }

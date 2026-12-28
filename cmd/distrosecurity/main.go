@@ -337,6 +337,7 @@ func runFetch(ctx context.Context, db *store.DB, client *collect.Client, cfg *co
 		cves[id] = m
 	}
 
+	var parsedCVE map[string]collect.CVERecord
 	if strings.EqualFold(mode, "prod") {
 		years := []string{
 			fmt.Sprintf("cves/%d", now.Year()-2),
@@ -354,11 +355,14 @@ func runFetch(ctx context.Context, db *store.DB, client *collect.Client, cfg *co
 		}
 		log.Printf("cvelistV5: loaded %d CVEs (HEAD %.12s)", len(parsed), headSHA)
 		_ = db.SetFeedState(ctx, "cvelistV5", headSHA)
+		parsedCVE = parsed
 		for id, r := range parsed {
 			m := cves[id]
 			m.CVEID = id
 			m.DisclosedOn = r.DisclosedOn
 			m.DisclosureSource = "cvelistV5"
+			m.Description = r.Description
+			m.Title = r.Title
 			m.CNACVSS = r.CNACVSS
 			m.ADPCVSS = r.ADPCVSS
 			if m.UpstreamFixedOn == "" {
@@ -438,7 +442,7 @@ func runFetch(ctx context.Context, db *store.DB, client *collect.Client, cfg *co
 			jobs  = make(chan string, len(metaIDs))
 		)
 		for _, id := range metaIDs {
-			if cves[id].DisclosedOn == "" {
+			if cves[id].DisclosedOn == "" || cves[id].Description == "" || cves[id].Title == "" {
 				jobs <- id
 			} else {
 				done.Add(1)
@@ -460,6 +464,8 @@ func runFetch(ctx context.Context, db *store.DB, client *collect.Client, cfg *co
 						m.CVEID = id
 						m.DisclosedOn = r.DisclosedOn
 						m.DisclosureSource = "cvelistV5"
+						m.Description = r.Description
+						m.Title = r.Title
 						m.CNACVSS = r.CNACVSS
 						m.ADPCVSS = r.ADPCVSS
 						if m.UpstreamFixedOn == "" {
@@ -772,6 +778,7 @@ func runFetch(ctx context.Context, db *store.DB, client *collect.Client, cfg *co
 
 	log.Printf("join: building observations from %d raw distro records and %d CVEs", len(records), len(cves))
 	obs, cveRows := join.BuildObservations(snapID, today, cfg, releases, cves, records)
+	cveRows = fillMissingCVEText(ctx, client, parsedCVE, cveRows)
 	log.Printf("join: produced %d observations and %d CVE rows", len(obs), len(cveRows))
 
 	if opts.merge && opts.isFiltered() {
@@ -828,6 +835,43 @@ func runFetch(ctx context.Context, db *store.DB, client *collect.Client, cfg *co
 		return "", err
 	}
 	return snapID, nil
+}
+
+func fillMissingCVEText(ctx context.Context, client *collect.Client, parsed map[string]collect.CVERecord, rows []store.CVERow) []store.CVERow {
+	missing := 0
+	for i := range rows {
+		needDesc := rows[i].Description == nil || strings.TrimSpace(*rows[i].Description) == ""
+		needTitle := rows[i].Title == nil || strings.TrimSpace(*rows[i].Title) == ""
+		if !needDesc && !needTitle {
+			continue
+		}
+		var rec collect.CVERecord
+		var ok bool
+		if rec, ok = parsed[rows[i].CVEID]; !ok && client != nil {
+			if fetched, err := collect.FetchCVEIndividual(ctx, client, "", rows[i].CVEID); err == nil {
+				rec = fetched
+				ok = true
+			}
+		}
+		if ok {
+			if needDesc && rec.Description != "" {
+				d := rec.Description
+				rows[i].Description = &d
+				needDesc = false
+			}
+			if needTitle && rec.Title != "" {
+				t := rec.Title
+				rows[i].Title = &t
+			}
+		}
+		if needDesc {
+			missing++
+		}
+	}
+	if missing > 0 {
+		log.Printf("cvelistV5: %d CVE rows still have no CNA description", missing)
+	}
+	return rows
 }
 
 func runCompute(ctx context.Context, db *store.DB, cfg *config.Bundle, snapID string) error {

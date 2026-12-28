@@ -34,7 +34,7 @@ FLUSH PRIVILEGES;
 
 If the site reads MariaDB from another host, create a read-only user for that host and require TLS.
 
-The collector is the sole creator and updater of tables in `distrosecurity`. Readers inspect the singleton `schema_meta` row (`schema_major`, `schema_minor`) and refuse incompatible schemas.
+The collector is the sole creator and updater of tables in `distrosecurity`. Readers inspect the singleton `schema_meta` row (`schema_major`, `schema_minor`) and refuse incompatible schemas. The current contract is `1.2`.
 
 ## One-time setup
 

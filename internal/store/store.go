@@ -19,7 +19,7 @@ import (
 
 const (
 	SchemaMajor = 1
-	SchemaMinor = 0
+	SchemaMinor = 2
 	lockName    = "distrosecurity_collector_lock"
 )
 
@@ -307,6 +307,8 @@ type CVERow struct {
 	WasEmbargoed      *bool
 	DistrosNotifiedOn *string
 	EmbargoDays       *int
+	Description       *string
+	Title             *string
 }
 
 func (d *DB) UpsertCVEs(ctx context.Context, rows []CVERow) error {
@@ -318,14 +320,14 @@ func (d *DB) UpsertCVEs(ctx context.Context, rows []CVERow) error {
 		}
 		chunk := rows[i:end]
 		var sb strings.Builder
-		sb.WriteString(`INSERT INTO cves (cve_id, disclosed_on, disclosure_source, upstream_fixed_on, cna_cvss_score, adp_cvss_score, entered_critical_on, kev_date_added, was_embargoed, distros_notified_on, embargo_days) VALUES `)
-		args := make([]any, 0, len(chunk)*11)
+		sb.WriteString(`INSERT INTO cves (cve_id, disclosed_on, disclosure_source, upstream_fixed_on, cna_cvss_score, adp_cvss_score, entered_critical_on, kev_date_added, was_embargoed, distros_notified_on, embargo_days, description, title) VALUES `)
+		args := make([]any, 0, len(chunk)*13)
 		for j, r := range chunk {
 			if j > 0 {
 				sb.WriteByte(',')
 			}
-			sb.WriteString(`(?,?,?,?,?,?,?,?,?,?,?)`)
-			args = append(args, r.CVEID, r.DisclosedOn, r.DisclosureSource, r.UpstreamFixedOn, r.CNACVSS, r.ADPCVSS, r.EnteredCriticalOn, r.KEVDateAdded, r.WasEmbargoed, r.DistrosNotifiedOn, r.EmbargoDays)
+			sb.WriteString(`(?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+			args = append(args, r.CVEID, r.DisclosedOn, r.DisclosureSource, r.UpstreamFixedOn, r.CNACVSS, r.ADPCVSS, r.EnteredCriticalOn, r.KEVDateAdded, r.WasEmbargoed, r.DistrosNotifiedOn, r.EmbargoDays, r.Description, r.Title)
 		}
 		sb.WriteString(` ON DUPLICATE KEY UPDATE
 			disclosed_on = VALUES(disclosed_on),
@@ -337,7 +339,9 @@ func (d *DB) UpsertCVEs(ctx context.Context, rows []CVERow) error {
 			kev_date_added = COALESCE(kev_date_added, VALUES(kev_date_added)),
 			was_embargoed = COALESCE(VALUES(was_embargoed), was_embargoed),
 			distros_notified_on = COALESCE(VALUES(distros_notified_on), distros_notified_on),
-			embargo_days = COALESCE(VALUES(embargo_days), embargo_days)`)
+			embargo_days = COALESCE(VALUES(embargo_days), embargo_days),
+			description = COALESCE(VALUES(description), description),
+			title = COALESCE(VALUES(title), title)`)
 		if _, err := d.sql.ExecContext(ctx, sb.String(), args...); err != nil {
 			return err
 		}
@@ -462,22 +466,22 @@ func (d *DB) LoadObservations(ctx context.Context, snapshotID string) ([]Observa
 }
 
 type MetricRow struct {
-	SnapshotID       string
-	Distro           string
-	DistroRelease    string
-	CanonicalPackage string
-	Slice            string
-	WindowMonths     int
-	Sensitivity      string
-	N                int
-	NFixed           int
-	NOpen            int
-	NWontfix         int
-	NNotAffected     int
-	NPreDisclosure   int
-	NPointRelease    int
-	NDay0Ready       int
-	NDay1Ready       int
+	SnapshotID        string
+	Distro            string
+	DistroRelease     string
+	CanonicalPackage  string
+	Slice             string
+	WindowMonths      int
+	Sensitivity       string
+	N                 int
+	NFixed            int
+	NOpen             int
+	NWontfix          int
+	NNotAffected      int
+	NPreDisclosure    int
+	NPointRelease     int
+	NDay0Ready        int
+	NDay1Ready        int
 	P50, P50Lo, P50Hi *int
 	P50Status         string
 	P90, P90Lo, P90Hi *int
@@ -520,15 +524,15 @@ func (d *DB) InsertMetrics(ctx context.Context, rows []MetricRow) error {
 }
 
 type PackageCoordRow struct {
-	SnapshotID                       string
-	CanonicalPackage                 string
-	Slice                            string
-	WindowMonths                     int
-	NCVEs                            int
-	PctHalfDistrosDay0               float64
-	PctHalfDistrosDay1               float64
-	MedianDaysToFirstDistro          *float64
-	MedianDaysUpstreamToFirstDistro  *float64
+	SnapshotID                      string
+	CanonicalPackage                string
+	Slice                           string
+	WindowMonths                    int
+	NCVEs                           int
+	PctHalfDistrosDay0              float64
+	PctHalfDistrosDay1              float64
+	MedianDaysToFirstDistro         *float64
+	MedianDaysUpstreamToFirstDistro *float64
 }
 
 func (d *DB) InsertPackageCoordination(ctx context.Context, rows []PackageCoordRow) error {

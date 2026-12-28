@@ -5,7 +5,7 @@ Source code in this repository is licensed under Apache-2.0. Upstream vulnerabil
 | Source | Endpoint / Repo | License | Date source |
 | --- | --- | --- | --- |
 | CISA KEV | `www.cisa.gov/.../known_exploited_vulnerabilities.json` | CC0 | Disclosure / KEV added |
-| CVEProject cvelistV5 | `github.com/CVEProject/cvelistV5` | CVE Terms of Use | `datePublished` |
+| CVEProject cvelistV5 | `github.com/CVEProject/cvelistV5` | CVE Terms of Use | `datePublished`; CNA title, English description, CVSS |
 | Debian Security Tracker | `security-tracker.debian.org/tracker/data/json` | DFSG / public | `repo` (via `snapshot.debian.org`) |
 | Ubuntu CVE Tracker + Launchpad | `git.launchpad.net/ubuntu-cve-tracker`, `api.launchpad.net` | GPL-2.0 | `repo` (Security / Updates) |
 | Red Hat Security Data API | `access.redhat.com/hydra/rest/securitydata` | CC-BY-4.0 | `advisory` |
@@ -14,6 +14,7 @@ Source code in this repository is licensed under Apache-2.0. Upstream vulnerabil
 | AlmaLinux repo changelog | `repo.almalinux.org/almalinux/{8,9,10}/{BaseOS,AppStream}/x86_64/os/repodata/*-other.xml.gz` | Public / RHEL proxy | `changelog` |
 | Rocky Linux OVAL | `errata.rockylinux.org/api/v3/oval/rocky-linux/*` | CC-BY-4.0 (RHEL proxy) | `rlsa` |
 | SUSE / openSUSE CSAF VEX | `ftp.suse.com/pub/projects/security/csaf-vex/{year}/{cve}.json` | CC-BY-4.0 | `csaf` |
+| SUSE / openSUSE CSAF advisories | `ftp.suse.com/pub/projects/security/csaf/{year}/{id}.json` | CC-BY-4.0 | `csaf` (SUSE fix day) |
 | Gentoo GLSA | `security.gentoo.org/glsa/{id}.xml` | CC-BY-SA-4.0 | `glsa` |
 | Google Container-Optimized OS release notes | `docs.cloud.google.com/container-optimized-os/docs/release-notes/m{milestone}` | CC-BY-4.0 | `advisory` |
 | Google Container-Optimized OS OVAL | `storage.googleapis.com/cos-oval-vulnerability-feed/cos-{milestone}.oval.xml.tar.gz` | Public feed | Package confirmation for kernel fixes |

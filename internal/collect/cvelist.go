@@ -23,9 +23,16 @@ type CVERecord struct {
 	CVEID           string
 	DisclosedOn     string
 	UpstreamFixedOn string
+	Title           string // CNA title, single line
+	Description     string // CNA English description, newlines preserved
 	CNACVSS         *float64
 	ADPCVSS         *float64
 	Products        []string // lowercased product, packageName, and CPE product tokens
+}
+
+type cveDesc struct {
+	Lang  string `json:"lang"`
+	Value string `json:"value"`
 }
 
 type cvssMetric struct {
@@ -78,9 +85,11 @@ type cveV5Doc struct {
 	} `json:"cveMetadata"`
 	Containers struct {
 		CNA struct {
-			Affected []cveAffected `json:"affected"`
-			Metrics  []cvssMetric  `json:"metrics"`
-			Timeline []struct {
+			Title        string        `json:"title"`
+			Affected     []cveAffected `json:"affected"`
+			Descriptions []cveDesc     `json:"descriptions"`
+			Metrics      []cvssMetric  `json:"metrics"`
+			Timeline     []struct {
 				Time  string `json:"time"`
 				Value string `json:"value"`
 			} `json:"timeline"`
@@ -120,8 +129,10 @@ func ParseCVEJSON(raw []byte) (CVERecord, error) {
 		return CVERecord{}, err
 	}
 	rec := CVERecord{
-		CVEID:   doc.Metadata.CVEID,
-		CNACVSS: maxCVSS(doc.Containers.CNA.Metrics),
+		CVEID:       doc.Metadata.CVEID,
+		Title:       strings.Join(strings.Fields(doc.Containers.CNA.Title), " "),
+		Description: cnaDescription(doc.Containers.CNA.Descriptions),
+		CNACVSS:     maxCVSS(doc.Containers.CNA.Metrics),
 	}
 	if len(doc.Metadata.DatePublished) >= 10 {
 		rec.DisclosedOn = doc.Metadata.DatePublished[:10]
@@ -142,6 +153,48 @@ func ParseCVEJSON(raw []byte) (CVERecord, error) {
 		}
 	}
 	return rec, nil
+}
+
+func cnaDescription(descs []cveDesc) string {
+	var fallback string
+	for _, d := range descs {
+		v := normalizeCVEDescription(d.Value)
+		if v == "" {
+			continue
+		}
+		lang := strings.ToLower(strings.TrimSpace(d.Lang))
+		if lang == "en" || strings.HasPrefix(lang, "en-") || strings.HasPrefix(lang, "en_") {
+			return v
+		}
+		if fallback == "" {
+			fallback = v
+		}
+	}
+	return fallback
+}
+
+func normalizeCVEDescription(s string) string {
+	s = strings.ReplaceAll(s, "\r\n", "\n")
+	s = strings.ReplaceAll(s, "\r", "\n")
+	raw := strings.Split(s, "\n")
+	lines := make([]string, 0, len(raw))
+	blank := 0
+	for _, line := range raw {
+		line = strings.Join(strings.Fields(line), " ")
+		if line == "" {
+			blank++
+			if blank == 1 && len(lines) > 0 {
+				lines = append(lines, "")
+			}
+			continue
+		}
+		blank = 0
+		lines = append(lines, line)
+	}
+	for len(lines) > 0 && lines[len(lines)-1] == "" {
+		lines = lines[:len(lines)-1]
+	}
+	return strings.Join(lines, "\n")
 }
 
 // CVEListRelPath returns e.g. "cves/2024/6xxx/CVE-2024-6387.json".
