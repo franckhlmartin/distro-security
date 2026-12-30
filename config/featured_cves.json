@@ -1,6 +1,15 @@
 {
   "featured": [
     {
+      "cve_id": "CVE-2026-136270",
+      "name": "glibchit (glibc OUTPUT_CHARSET)",
+      "website": "https://glibchit.com/",
+      "summary": "Local privilege escalation in GNU C Library versions 2.2 through 2.44 because AT_SECURE programs honoured OUTPUT_CHARSET; fixed upstream on 2026-12-08.",
+      "upstream_fixed_on": "2026-12-08",
+      "tags": ["glibc", "lpe"],
+      "added_on": "2026-12-30"
+    },
+    {
       "cve_id": "CVE-2026-98432",
       "name": "Linux kernel IPv4 TCP use-after-free",
       "website": "https://git.kernel.org/pub/scm/linux/security/vulns.git/plain/cve/published/2026/CVE-2026-98432.mbox",
